@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A birthday surprise for you</title>
+<meta name="claude:search" content="An interactive birthday surprise website for a best friend. Blow out cake candles, pop balloons, flip through memories, open a sealed letter and scratch gift coupons.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header><div id="dots" aria-hidden="true"></div><button id="music" aria-pressed="false">♪ Music off</button></header>
+<main>
+<section id="ask" class="on">
+  <img class="deco balloons" src="img/balloon-red.png" alt=""><img class="deco balloons b2" src="img/balloon-wine.png" alt=""><img class="deco balloons b3" src="img/balloon-rose.png" alt=""><img class="deco bow" src="img/bow.png" alt="">
+  <img class="cat" src="img/cat-happy.png" alt="Cat making a paw heart">
+  <p class="hey">HEY <span class="name"></span>!!</p>
+  <h1>HAPPY BIRTHDAY!!</h1>
+  <p class="script">I made something for you</p>
+  <p class="thin">Do you want to see it?</p>
+  <div class="row"><button class="btn" data-go="cake">Yes</button><button class="btn" data-go="angry">No</button></div>
+</section>
+<section id="angry">
+  <img class="cat shake" src="img/cat-angry.png" alt="Very offended cat">
+  <h1>HOW DARE YOU!!!</h1>
+  <button class="btn" data-go="ask">Click back</button>
+</section>
+<section id="cake">
+  <h2>Make a wish</h2>
+  <p class="hint" id="cakeHint">Tap each flame to blow it out</p>
+  <div class="cake"><img src="img/cake.png" alt="Two-tier birthday cake" width="700" height="532"><div id="candles"></div></div>
+  <button class="btn next" data-go="balloons" hidden>Wish made</button>
+</section>
+<section id="balloons">
+  <h2>Pop them all</h2>
+  <p class="hint">Each balloon is hiding something about you</p>
+  <div id="pops"></div>
+  <button class="btn next" data-go="memories" hidden>There's more</button>
+</section>
+<section id="memories">
+  <h2>You, in frames</h2>
+  <p class="hint">Swipe to the end</p>
+  <div class="slider"><button class="arrow" data-slide="-1" aria-label="Previous">‹</button><div id="reel"></div><button class="arrow" data-slide="1" aria-label="Next">›</button></div>
+  <button class="btn" data-go="letter">I have a letter for you</button>
+</section>
+<section id="letter">
+  <h2 id="envTitle">A special letter for you</h2>
+  <button id="envelope" aria-label="Open the letter"><span class="back"></span><span class="sheet"></span><span class="front"></span><span class="flap"></span><img class="seal" src="img/seal.png" alt=""></button>
+  <p class="hint" id="envHint">Tap the seal to open</p>
+  <article id="paper" hidden><h3>Dear <span class="name"></span>,</h3><div id="body"></div><p class="sign">With love,<br><span id="from"></span></p></article>
+  <button class="link" id="skip" hidden>Show the whole letter</button>
+  <button class="btn next" data-go="notes" hidden>One more thing</button>
+</section>
+<section id="notes">
+  <h2>Open when…</h2>
+  <p class="hint">Come back to these any time you need them</p>
+  <div id="cards"></div>
+  <div id="note" hidden role="dialog" aria-modal="true"><div class="card"><h3></h3><p></p><button class="btn" id="close">Close</button></div></div>
+  <button class="btn" data-go="end">Last one</button>
+</section>
+<section id="end">
+  <div class="pair">
+    <img class="cat" src="img/cat-happy.png" alt="Cat making a paw heart">
+    <figure class="frame"><div class="pic" id="lastPic"></div><figcaption id="lastCap"></figcaption></figure>
+  </div>
+  <h1>HAPPY BIRTHDAY, <span class="name"></span></h1>
+  <p class="script">Far away, but always wishing you well</p>
+  <div class="row"><button class="btn" id="boom">More confetti</button><button class="btn" id="again">Watch again</button></div>
+</section>
+</main>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
